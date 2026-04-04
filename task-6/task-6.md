@@ -289,162 +289,162 @@
     ```
     <br>
 
-    - <b>Stashing multiple changes</b>
+- <b>Stashing multiple changes</b>
 
-        Add a Charmander instance to `pokemon.py`:
-        ```
-        pokemon_3 = Pokemon("Charmander")
-        print(pokemon_3.says())
-        ``` 
-        and stash it.
-        
-        ```bash
-        git stash
-        ```
+    Add a Charmander instance to `pokemon.py`:
+    ```
+    pokemon_3 = Pokemon("Charmander")
+    print(pokemon_3.says())
+    ``` 
+    and stash it.
+    
+    ```bash
+    git stash
+    ```
 
-        output:
-        ```
-        Saved working directory and index state WIP on master: 3159bbf add pokemon.py
-        ```
+    output:
+    ```
+    Saved working directory and index state WIP on master: 3159bbf add pokemon.py
+    ```
 
-        Add Squirtle instance:
-        ```
-        pokemon_4 = Pokemon("Squirtle")
-        print(pokemon_4.says())
-        ```
+    Add Squirtle instance:
+    ```
+    pokemon_4 = Pokemon("Squirtle")
+    print(pokemon_4.says())
+    ```
 
-        and stash it.
+    and stash it.
 
-        ```bash
-        git stash
-        ```
+    ```bash
+    git stash
+    ```
 
-        Now add a Snorlax instance:
-        ```
-        pokemon_5 = Pokemon("Snorlax")
-        print(pokemon_5.says())
-        ```
+    Now add a Snorlax instance:
+    ```
+    pokemon_5 = Pokemon("Snorlax")
+    print(pokemon_5.says())
+    ```
 
-        and stash that too.
+    and stash that too.
 
-        ```bash
-        git stash
-        ```
+    ```bash
+    git stash
+    ```
 
-        output:
-        ```
-        Saved working directory and index state WIP on master: 3159bbf add pokemon.py
-        ```
+    output:
+    ```
+    Saved working directory and index state WIP on master: 3159bbf add pokemon.py
+    ```
 
-        check the stash list:
-        ```bash
-        git stash list
-        ```
+    check the stash list:
+    ```bash
+    git stash list
+    ```
 
-        output:
-        ```
-        stash@{0}: WIP on master: 3159bbf add pokemon.py
-        stash@{1}: WIP on master: 3159bbf add pokemon.py
-        stash@{2}: WIP on master: 3159bbf add pokemon.py
-        ```
-        <br>
+    output:
+    ```
+    stash@{0}: WIP on master: 3159bbf add pokemon.py
+    stash@{1}: WIP on master: 3159bbf add pokemon.py
+    stash@{2}: WIP on master: 3159bbf add pokemon.py
+    ```
+    <br>
 
-    - <b>Dropping and popping specific stashes</b>
+- <b>Dropping and popping specific stashes</b>
 
-        To drop the stash with Snorlax instance:
-        ```bash
-        git stash drop stash@{0}
-        ```
+    To drop the stash with Snorlax instance:
+    ```bash
+    git stash drop stash@{0}
+    ```
 
-        output:
-        ```
-        Dropped stash@{0} (50942560ba9491fa376ce1b9c49112e3dbe144b4)
-        ```
+    output:
+    ```
+    Dropped stash@{0} (50942560ba9491fa376ce1b9c49112e3dbe144b4)
+    ```
 
-        Now pop stash to restore the Charmander changes (use the `stash@{1}`). 
-        ```bash
-        git stash pop stash@{1}
-        ```
+    Now pop stash to restore the Charmander changes (use the `stash@{1}`). 
+    ```bash
+    git stash pop stash@{1}
+    ```
 
-        output:
-        ```
-        On branch master
-        Changes not staged for commit:
-          (use "git add <file>..." to update what will be committed)
-          (use "git restore <file>..." to discard changes in working directory)
-            modified:   pokemon.py
+    output:
+    ```
+    On branch master
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+        modified:   pokemon.py
 
-        Dropped stash@{1} (673d060982c356a14e5ede99b61c465b120529ce)
-        ```
+    Dropped stash@{1} (673d060982c356a14e5ede99b61c465b120529ce)
+    ```
 
-        `pokemon.py` now has the Charmander instance restored -
-        ```python
-        class Pokemon:
-            def __init__(self, name=None):
-                self.name = name
-                if name:
-                    print(f"You got {name}!")
+    `pokemon.py` now has the Charmander instance restored -
+    ```python
+    class Pokemon:
+        def __init__(self, name=None):
+            self.name = name
+            if name:
+                print(f"You got {name}!")
 
-            def says(self) -> str:
-                return f"{self.name} says {self.name}!!!"
+        def says(self) -> str:
+            return f"{self.name} says {self.name}!!!"
 
 
-        pokemon_1 = Pokemon("Psyduck")
-        print(pokemon_1.says())
+    pokemon_1 = Pokemon("Psyduck")
+    print(pokemon_1.says())
 
-        pokemon_2 = Pokemon("Pickachu")
-        print(pokemon_2.says())
+    pokemon_2 = Pokemon("Pickachu")
+    print(pokemon_2.says())
 
-        pokemon_3 = Pokemon("Charmander")
-        print(pokemon_3.says())
-        ```
+    pokemon_3 = Pokemon("Charmander")
+    print(pokemon_3.says())
+    ```
 
-        add it to staging.
-        ```bash
-        git add pokemon.py
-        ```
-        <br>
+    add it to staging.
+    ```bash
+    git add pokemon.py
+    ```
+    <br>
 
-    - <b>Stash conflict</b>
+- <b>Stash conflict</b>
 
-        Now, only one stash, i.e., with Squirtle instance remains. pop the stash using: 
-        ```bash
-        git stash pop
-        ```
+    Now, only one stash, i.e., with Squirtle instance remains. pop the stash using: 
+    ```bash
+    git stash pop
+    ```
 
-        output:
-        ```
-        Auto-merging pokemon.py
-        CONFLICT (content): Merge conflict in pokemon.py
-        On branch master
-        Unmerged paths:
-          (use "git restore --staged <file>..." to unstage)
-          (use "git add <file>..." to mark resolution)
-            both modified:   pokemon.py
-        ```
+    output:
+    ```
+    Auto-merging pokemon.py
+    CONFLICT (content): Merge conflict in pokemon.py
+    On branch master
+    Unmerged paths:
+      (use "git restore --staged <file>..." to unstage)
+      (use "git add <file>..." to mark resolution)
+        both modified:   pokemon.py
+    ```
 
-        A conflict happens because both the staged changes and the stash touched the same area of the file. `pokemon.py` now has conflict markers -
-        ```
-        <<<<<<< Updated upstream
-        pokemon_3 = Pokemon("Charmander")
-        print(pokemon_3.says())
+    A conflict happens because both the staged changes and the stash touched the same area of the file. `pokemon.py` now has conflict markers -
+    ```
+    <<<<<<< Updated upstream
+    pokemon_3 = Pokemon("Charmander")
+    print(pokemon_3.says())
 
-        =======
-        pokemon_4 = Pokemon("Squirtle")
-        print(pokemon_4.says())
-        >>>>>>> Stashed changes
-        ```
+    =======
+    pokemon_4 = Pokemon("Squirtle")
+    print(pokemon_4.says())
+    >>>>>>> Stashed changes
+    ```
 
-        Resolve it manually by keeping both.
-        Now we can add `pokemon.py` and commit.
+    Resolve it manually by keeping both.
+    Now we can add `pokemon.py` and commit.
 
-        ```bash
-        git add pokemon.py
-        git commit -m "add charmander and squirtle instances"
-        ```
+    ```bash
+    git add pokemon.py
+    git commit -m "add charmander and squirtle instances"
+    ```
 
-        output:
-        ```
-        [master aaa1003] add charmander and squirtle instances
-         1 file changed, 6 insertions(+)
-        ```
+    output:
+    ```
+    [master aaa1003] add charmander and squirtle instances
+     1 file changed, 6 insertions(+)
+    ```
