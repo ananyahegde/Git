@@ -6,7 +6,7 @@
     ```bash
     git init
     touch hashset.py
-    nvim hashset.py
+    nano hashset.py
     ```
 
     Then write this to hashset.py:
@@ -334,7 +334,7 @@
     add a `README.md` and commit it.
     ```bash
     touch README.md
-    nvim README.md
+    nano README.md
     git add README.md
     git commit -m "add README.md"
     ```
